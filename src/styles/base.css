@@ -1,0 +1,271 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+html:lang(zh) body {
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+pre {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+
+html:lang(zh) :is(h1, h2, h3) {
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+p,
+li,
+dd,
+td {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition-property: color, text-decoration-color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+
+a:hover {
+  color: var(--wine-strong);
+  text-decoration-color: currentColor;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+/* Short tokens stay whole; long commands may wrap rather than push the layout sideways */
+:not(pre) > code {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 0.08em 0.38em;
+  border-radius: var(--radius-xs);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--wine) 26%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+  text-decoration: none;
+  transition-property: top;
+  transition-duration: 160ms;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: var(--paper);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+html:lang(zh) .label {
+  letter-spacing: 0.1em;
+}
+
+.fineprint {
+  font-size: 0.875rem;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+/* ---------- Motion ---------- */
+
+/* Scroll reveal: staggered by --i, played once */
+.reveal {
+  opacity: 0;
+  translate: 0 12px;
+  transition-property: opacity, translate;
+  transition-duration: 640ms;
+  transition-timing-function: var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.reveal[data-visible] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Hero entrance: split into semantic chunks, ~90ms apart */
+.hero-in {
+  animation: rise 720ms var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i, 0) * 90ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    translate: none;
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+  .hero-in,
+  .hero__stamp {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+}
+
+@media print {
+  .reveal,
+  .hero-in {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
+  .site-header,
+  .copy-btn {
+    display: none !important;
+  }
+}

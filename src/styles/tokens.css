@@ -1,0 +1,103 @@
+/*
+ * Palette sampled from the project's own artwork:
+ *   paper  #FAF6F1  social-preview background
+ *   wine   #9A5163  seal + banner title
+ *   pink   #E8AABA  banner-dark title (accent on dark)
+ *   mauve  #957983  banner subtitle (darkened for text contrast)
+ */
+:root {
+  color-scheme: light;
+
+  --paper: #faf6f1;
+  --paper-2: #f4ede5;
+  --paper-3: #ebe0d6;
+  --card: #fffcf8;
+  --ink: #2b1f25;
+  --ink-2: #4c3d44;
+  --muted: #765c66;
+  --subtitle: #866b75;
+
+  --wine: #9a5163;
+  --wine-strong: #7c3c4e;
+  --accent-text: #8a4357;
+  --on-accent: #fff8f5;
+  --tint: rgba(154, 81, 99, 0.055);
+  --tint-2: rgba(154, 81, 99, 0.11);
+  --line: rgba(43, 31, 37, 0.09);
+  --line-strong: rgba(43, 31, 37, 0.16);
+  --stamp-fill: transparent;
+  --code-bg: rgba(154, 81, 99, 0.075);
+  --code-ink: #6f3446;
+  --night: #0d1117;
+
+  --ok: #3b7653;
+  --warn: #9c6110;
+  --bad: #a33939;
+  --question: #62549a;
+
+  --ring: 0 0 0 1px rgba(43, 31, 37, 0.08);
+  --shadow-sm: 0 0 0 1px rgba(43, 31, 37, 0.06), 0 1px 2px rgba(70, 30, 45, 0.05), 0 2px 6px rgba(70, 30, 45, 0.04);
+  --shadow-md: 0 0 0 1px rgba(43, 31, 37, 0.06), 0 1px 2px rgba(70, 30, 45, 0.05), 0 6px 16px rgba(70, 30, 45, 0.06),
+    0 18px 40px rgba(70, 30, 45, 0.05);
+  --header-shadow: 0 1px 0 rgba(43, 31, 37, 0.07), 0 8px 24px rgba(70, 30, 45, 0.05);
+
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Concentric radii: outer = inner + padding */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --header-h: 68px;
+  --container: 1160px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --section-y: clamp(72px, 9vw, 128px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --paper: #171113;
+    --paper-2: #1d1619;
+    --paper-3: #281e23;
+    --card: #211a1d;
+    --ink: #f5ebef;
+    --ink-2: #dacbd1;
+    --muted: #ae98a1;
+    --subtitle: #c9b3bc;
+
+    --wine: #e8aaba;
+    --wine-strong: #f4c6d2;
+    --accent-text: #ecb6c4;
+    --on-accent: #2a151c;
+    --tint: rgba(232, 170, 186, 0.045);
+    --tint-2: rgba(232, 170, 186, 0.1);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.15);
+    --stamp-fill: #faf6f1;
+    --code-bg: rgba(232, 170, 186, 0.1);
+    --code-ink: #f2c0ce;
+
+    --ok: #82c7a0;
+    --warn: #e6ab57;
+    --bad: #ef8d8d;
+    --question: #b6a8ea;
+
+    --ring: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 2px 4px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+    --header-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Chinese: CJK serif for headings after Fraunces (Latin), system CJK sans for text. */
+html:lang(zh) {
+  --font-display: 'Fraunces Variable', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-sans: 'IBM Plex Sans Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    'Source Han Sans SC', system-ui, sans-serif;
+}

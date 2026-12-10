@@ -1,0 +1,14 @@
+{
+  "name": "The Traveler's Watch",
+  "short_name": "TTW",
+  "description": "Evaluation, methodology assessment, and context-drift watch for project work with Claude.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FAF6F1",
+  "theme_color": "#9A5163",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
